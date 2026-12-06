@@ -19,6 +19,8 @@ final class SamTurn
 
     public const MCP_ATTRIBUTE = 'mcp.correlation_id';
 
+    public const PROPOSALS_ATTRIBUTE = 'lnx.sam.proposals';
+
     public static function start(?string $correlationId = null): string
     {
         $correlationId = is_string($correlationId) && trim($correlationId) !== ''
@@ -27,6 +29,7 @@ final class SamTurn
 
         request()->attributes->set(self::ATTRIBUTE, $correlationId);
         request()->attributes->set(self::MCP_ATTRIBUTE, $correlationId);
+        request()->attributes->set(self::PROPOSALS_ATTRIBUTE, 0);
 
         return $correlationId;
     }
@@ -43,9 +46,23 @@ final class SamTurn
         return self::current() ?? self::start();
     }
 
+    /**
+     * Proposals Sam has created so far in this turn.
+     */
+    public static function proposals(): int
+    {
+        return (int) request()->attributes->get(self::PROPOSALS_ATTRIBUTE, 0);
+    }
+
+    public static function recordProposal(): void
+    {
+        request()->attributes->set(self::PROPOSALS_ATTRIBUTE, self::proposals() + 1);
+    }
+
     public static function clear(): void
     {
         request()->attributes->remove(self::ATTRIBUTE);
         request()->attributes->remove(self::MCP_ATTRIBUTE);
+        request()->attributes->remove(self::PROPOSALS_ATTRIBUTE);
     }
 }

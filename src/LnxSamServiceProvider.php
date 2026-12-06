@@ -29,6 +29,7 @@ class LnxSamServiceProvider extends ServiceProvider
 
         $this->app->singleton(SamRegistry::class);
         $this->app->singleton(SamAccess::class);
+        $this->app->bindIf(SamSettings::class, ConfigSamSettings::class);
 
         // The runtime lived in the host application as `App\Ai\Sam`. Both keys
         // resolve to the same instance so an application that still resolves

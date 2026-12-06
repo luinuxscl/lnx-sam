@@ -12,6 +12,8 @@ use Luinuxscl\LnxSam\SamCapability;
 use Luinuxscl\LnxSam\SamMode;
 use Luinuxscl\LnxSam\SamRegistry;
 use Luinuxscl\LnxSam\SamRisk;
+use Luinuxscl\LnxSam\SamSettings;
+use Luinuxscl\LnxSam\SamTurn;
 use Throwable;
 
 /**
@@ -94,6 +96,14 @@ abstract class SamProposeTool extends SamTool
             return 'This action needs a higher agent mode and is not available now.';
         }
 
+        $limit = app(SamSettings::class)->maxProposalsPerTurn();
+
+        if ($limit !== null && SamTurn::proposals() >= $limit) {
+            $this->audit($user, 'denied', null, ['reason' => 'turn_limit', 'limit' => $limit]);
+
+            return 'The proposal limit of this turn was reached ('.$limit.'). Ask the person to confirm or reject the pending drafts before proposing more.';
+        }
+
         try {
             $envelope = $this->run($request, $user);
         } catch (SamToolDenied $exception) {
@@ -116,6 +126,7 @@ abstract class SamProposeTool extends SamTool
             return 'The proposal could not be created.';
         }
 
+        SamTurn::recordProposal();
         $this->audit($user, 'proposed', null, ['draft' => true]);
 
         return $envelope;

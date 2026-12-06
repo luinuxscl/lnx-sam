@@ -3,6 +3,7 @@
 require __DIR__.'/../vendor/autoload.php';
 
 use Illuminate\Container\Container;
+use Illuminate\Http\Request;
 use Luinuxscl\LnxSam\SamAccess;
 use Luinuxscl\LnxSam\SamRegistry;
 
@@ -25,6 +26,33 @@ if (! function_exists('app')) {
         $container = Container::getInstance();
 
         return $abstract === null ? $container : $container->make($abstract);
+    }
+}
+
+if (! function_exists('request')) {
+    function request(): Request
+    {
+        return app('request');
+    }
+}
+
+if (! function_exists('config')) {
+    /**
+     * Minimal stand-in for the foundation helper: reads and writes dotted keys.
+     */
+    function config(array|string|null $key = null, mixed $default = null): mixed
+    {
+        $repository = app('config');
+
+        if (is_array($key)) {
+            foreach ($key as $name => $value) {
+                $repository->set($name, $value);
+            }
+
+            return null;
+        }
+
+        return $repository->get($key, $default);
     }
 }
 
