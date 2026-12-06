@@ -42,7 +42,14 @@ Interruptores principales (`config/lnx_sam.php`):
 | --- | --- | --- |
 | `lnx_sam.enabled` | `SAM_ENABLED` | `false` |
 | `lnx_sam.permission` | `SAM_PERMISSION` | `sam.use` |
-| `lnx_sam.max_mode` | `SAM_MAX_MODE` | `read_only` |
+| `lnx_sam.max_mode` | `SAM_MAX_MODE` | `draft` |
+| `lnx_sam.max_proposals_per_turn` | `SAM_MAX_PROPOSALS_PER_TURN` | `10` |
+
+El techo y el tope por turno se piden al contrato `SamSettings`. Sin enlace se
+leen de la configuración; un anfitrión puede enlazarlo a su base de datos para
+cambiarlos sin reiniciar. Al activar el interruptor de emergencia, el anfitrión
+baja el techo a `read_only` y despacha `Events\SamKillSwitchEngaged` para que
+cada módulo descarte lo que guarda en nombre de Sam.
 
 ## Registro de un módulo
 

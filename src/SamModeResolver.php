@@ -26,7 +26,7 @@ class SamModeResolver
      */
     public function global(): SamMode
     {
-        return SamMode::parse(config('lnx_sam.max_mode', SamMode::ReadOnly->value));
+        return app(SamSettings::class)->maxMode();
     }
 
     /**

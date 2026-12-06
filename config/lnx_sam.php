@@ -33,7 +33,9 @@ return [
     | Mode ceiling
     |--------------------------------------------------------------------------
     |
-    | Highest mode any identity may reach in this deployment: `read_only` lets
+    | Highest mode any identity may reach in this deployment (the default is
+    | `draft`; a host that binds `SamSettings` keeps it in its database and
+    | this value is only the starting point): `read_only` lets
     | Sam read and explain but not propose, `draft` lets it propose drafts and
     | `assisted` lets the owning module execute reversible actions after
     | confirmation. A role may lower the ceiling with a `sam_mode_ceilings`
@@ -41,7 +43,20 @@ return [
     |
     */
 
-    'max_mode' => (string) env('SAM_MAX_MODE', 'read_only'),
+    'max_mode' => (string) env('SAM_MAX_MODE', 'draft'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Proposals per turn
+    |--------------------------------------------------------------------------
+    |
+    | Most drafts Sam may propose in a single turn. It bounds what a runaway
+    | turn can put in front of the person. Empty or zero removes the limit. A
+    | host may keep the value in its own settings by binding `SamSettings`.
+    |
+    */
+
+    'max_proposals_per_turn' => env('SAM_MAX_PROPOSALS_PER_TURN', 10),
 
     /*
     |--------------------------------------------------------------------------

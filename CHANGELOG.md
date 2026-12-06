@@ -5,6 +5,28 @@ Todas las versiones notables de `luinuxscl/lnx-sam`.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el versionado es [SemVer](https://semver.org/lang/es/).
 
+## [0.3.0] - 2026-12-05
+
+### Añadido
+
+- `SamSettings` y `ConfigSamSettings`: el techo global de modo y el tope de
+  propuestas por turno se piden a este contrato en lugar de leer la
+  configuración. El anfitrión puede enlazarlo a su base de datos y cambiar el
+  techo sin reiniciar; sin enlace se aplica la configuración, como antes.
+- Tope de propuestas por turno (`lnx_sam.max_proposals_per_turn`,
+  `SAM_MAX_PROPOSALS_PER_TURN`, 10 por defecto): al superarlo, `SamProposeTool`
+  rechaza con el motivo `turn_limit` y lo audita. `SamTurn::proposals()` cuenta
+  las propuestas del turno y se reinicia con cada turno nuevo.
+- `Events\SamKillSwitchEngaged`: el anfitrión lo despacha al activar el
+  interruptor de emergencia para que cada módulo descarte lo que guarda en
+  nombre de Sam (por ejemplo sus borradores pendientes).
+
+### Cambiado
+
+- El techo de modo por defecto pasa de `read_only` a `draft`: Sam propone y la
+  persona confirma. `SAM_MAX_MODE=read_only` mantiene el comportamiento
+  anterior.
+
 ## [0.2.1] - 2026-11-08
 
 ### Corregido
