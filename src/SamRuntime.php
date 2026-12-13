@@ -602,7 +602,8 @@ class SamRuntime
             return SamReply::failed('not_found');
         }
 
-        $lastId = $conversation->messages()->max('id');
+        // PostgreSQL no tiene max() para uuid; los UUIDv7 ya se ordenan por fecha.
+        $lastId = $conversation->messages()->reorder('id', 'desc')->value('id');
 
         if ($messages->last() === null || (string) $messages->last()->getKey() !== (string) $lastId) {
             return SamReply::failed('not_last_turn');
